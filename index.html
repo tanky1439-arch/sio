@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIO &amp; STYLE — بطاقة الحريف</title>
+  <meta name="theme-color" content="#facc15" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #09090b;
+      color: #f4f4f5;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: #141418;
+      border: 1px solid rgba(250, 204, 21, 0.22);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-card {
+      text-align: center;
+    }
+
+    .logo-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      color: #facc15;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .brand-icons {
+      font-size: 28px;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #facc15;
+    }
+
+    .brand-sub {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #d4d4d8;
+    }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f4f4f5;
+    }
+
+    .badge {
+      background: rgba(250, 204, 21, 0.14);
+      color: #facc15;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .muted {
+      color: #a1a1aa;
+      font-size: 13px;
+    }
+
+    .banner-free {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin: 12px 0;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .stamp {
+      padding: 10px 6px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: #0d0d10;
+      border: 1px dashed #3f3f46;
+      color: #71717a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .stamp.done {
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid #facc15;
+      color: #facc15;
+    }
+
+    .stamp.free-slot {
+      border: 1px dashed rgba(74, 222, 128, 0.5);
+      color: #4ade80;
+    }
+
+    .stamp.free-ready {
+      background: #facc15;
+      border: 1px solid #facc15;
+      color: #09090b;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #d4d4d8;
+      padding: 12px 0;
+      border-top: 1px solid #27272f;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    button, .btn {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      background: #1a1a20;
+      color: #f4f4f5;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s ease;
+    }
+
+    button:hover, .btn:hover {
+      background: #24242c;
+    }
+
+    .btn-gold {
+      background: #facc15;
+      color: #09090b;
+      border-color: #facc15;
+    }
+
+    .btn-gold:hover {
+      background: #eab308;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-ok {
+      background: #22c55e;
+      color: #07130b;
+      border-color: #22c55e;
+    }
+
+    .qr-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #27272f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 184px;
+      min-height: 184px;
+    }
+
+    .qr-note {
+      font-size: 12px;
+      color: #a1a1aa;
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #2e2e36;
+      background: #0d0d10;
+      color: #ffffff;
+      font-size: 14px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #facc15;
+    }
+
+    label.check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #e4e4e7;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    label.check-row input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 8px 4px;
+      font-size: 11px;
+      background: #0d0d10;
+      color: #a1a1aa;
+      border-color: #27272f;
+    }
+
+    .tab-btn.active {
+      background: rgba(250, 204, 21, 0.16);
+      color: #facc15;
+      border-color: rgba(250, 204, 21, 0.4);
+    }
+
+    .client-item {
+      background: #0d0d10;
+      border: 1px solid #27272f;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .client-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: #0d0d10;
+      border: 1px solid #27272f;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: #facc15;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #18181d;
+      color: #facc15;
+      border: 1px solid #facc15;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      max-width: 92vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header id="mainHeader" class="card header-card">
+      <button id="logoBtn" class="logo-btn" type="button" aria-label="SIO & STYLE">
+        <span class="brand-icons">👑✂️</span>
+        <span class="brand-title">SIO &amp; STYLE</span>
+      </button>
+      <p class="brand-sub">حجامة رجالية — 7 حجامات والثامنة بلاش</p>
+    </header>
+
+    <section id="registerSection" class="card">
+      <div class="section-top">
+        <span class="section-title">سجّل بطاقة الحريف متاعك</span>
+        <span class="badge">7 مدفوعة = 8 مجانية</span>
+      </div>
+      <p class="muted" style="margin-bottom: 12px;">
+        عمّر اسمك ورقم تليفونك باش تتحصل على بطاقتك ورمز الـ QR متاعك.
+      </p>
+      <input id="regName" type="text" placeholder="الاسم واللقب (مثال: عزيز عميش)" />
+      <input id="regPhone" type="tel" placeholder="رقم التليفون (مثال: 50810090)" />
+      <label class="check-row">
+        <input id="regCountToday" type="checkbox" checked />
+        <span>احسب حجامة اليوم كأول ختمة (1)</span>
+      </label>
+      <button id="submitRegBtn" class="btn-gold btn-full" type="button" onclick="handleRegisterClick()">إنشاء بطاقتي</button>
+    </section>
+
+    <section id="clientCardSection" class="card hidden">
+      <div class="section-top">
+        <span id="clientNameDisplay" class="section-title">بطاقة الحريف</span>
+        <span class="badge">7 مدفوعة = 8 مجانية</span>
+      </div>
+      <p id="clientPhoneDisplay" class="muted"></p>
+
+      <div id="freeCutBanner" class="banner-free hidden">
+        مبروك! كملت 7 حجامات — الحجامة الثامنة متاعك مجانية توة 🎉
+      </div>
+
+      <div id="stampsGrid" class="stamps-grid"></div>
+
+      <div class="meta-row">
+        <span id="lastVisitText">آخر زيارة: —</span>
+        <span id="progressText">التقدم: 0 / 7</span>
+      </div>
+
+      <div class="btn-row">
+        <button id="requestStampBtn" class="btn-gold btn-full" type="button">صيّي حجامة — اطلب نقطتك (+1)</button>
+      </div>
+      <p id="requestStatusText" class="muted" style="margin-top: 8px; text-align: center;"></p>
+
+      <div class="qr-box">
+        <div class="qr-frame">
+          <canvas id="qrCanvas" width="160" height="160"></canvas>
+          <img id="qrImgFallback" alt="QR Code" style="display:none; width:160px; height:160px;" />
+        </div>
+        <span class="qr-note">امسح رمز QR لفتح البطاقة في أي وقت</span>
+      </div>
+    </section>
+
+    <section id="pinSection" class="card hidden">
+      <div class="section-top">
+        <span class="section-title">دخول صفحة الحجام</span>
+        <button id="cancelPinBtn" type="button">إلغاء</button>
+      </div>
+      <p class="muted" style="margin-bottom: 10px;">أدخل الرمز السري لفتح صفحة الحجام وحدها:</p>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="أدخل الرمز السري" />
+      <button id="submitPinBtn" class="btn-gold btn-full" type="button">تأكيد الدخول</button>
+    </section>
+
+    <section id="adminSection" class="card hidden">
+      <div class="section-top">
+        <span class="section-title">✂️ صفحة الحجام — SIO &amp; STYLE</span>
+        <button id="lockAdminBtn" class="btn-danger" type="button">خروج</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="requests" type="button">الطلبات <span id="reqCountBadge">(0)</span></button>
+        <button class="tab-btn" data-tab="clients" type="button">الحرفاء</button>
+        <button class="tab-btn" data-tab="new" type="button">جديد</button>
+        <button class="tab-btn" data-tab="reminders" type="button">تذكير 21ي</button>
+        <button class="tab-btn" data-tab="stats" type="button">إحصائيات</button>
+      </div>
+
+      <div id="tab-requests">
+        <p class="muted" style="margin-bottom: 10px;">
+          طلبات النقاط (+1) اللي بعثوها الحرفاء:
+        </p>
+        <div id="requestsList"></div>
+      </div>
+
+      <div id="tab-clients" class="hidden">
+        <input id="searchInput" type="search" placeholder="لوج بالاسم ولا برقم التليفون..." />
+        <button id="seedSampleBtn" class="btn-full" style="margin-bottom: 10px;" type="button">+ إضافة حريف تجريبي للتجربة</button>
+        <div id="clientsList"></div>
+      </div>
+
+      <div id="tab-new" class="hidden">
+        <input id="newName" type="text" placeholder="اسم الحريف (مثال: عزيز عميش)" />
+        <input id="newPhone" type="tel" placeholder="رقم التليفون (مثال: 50810090)" />
+        <label class="check-row">
+          <input id="countTodayCut" type="checkbox" checked />
+          <span>احسب حجامة اليوم كأول ختمة (1)</span>
+        </label>
+        <button id="createClientBtn" class="btn-gold btn-full" type="button">إضافة الحريف</button>
+      </div>
+
+      <div id="tab-reminders" class="hidden">
+        <p class="muted" style="margin-bottom: 10px;">
+          الحرفاء اللي فات عليهم 21 يوم ولا أكثر من آخر زيارة:
+        </p>
+        <div id="remindersList"></div>
+      </div>
+
+      <div id="tab-stats" class="hidden">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div id="statTotalClients" class="stat-num">0</div>
+            <div class="muted">جملة الحرفاء</div>
+          </div>
+          <div class="stat-box">
+            <div id="statMonthVisits" class="stat-num">0</div>
+            <div class="muted">حجامات هذا الشهر</div>
+          </div>
+          <div class="stat-box">
+            <div id="statAllVisits" class="stat-num">0</div>
+            <div class="muted">جملة الحجامات</div>
+          </div>
+          <div class="stat-box">
+            <div id="statFreeGiven" class="stat-num">0</div>
+            <div class="muted">حجامات مجانية</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sio_style_clients_v1";
+      const REQUESTS_KEY = "sio_style_stamp_requests_v1";
+      const ADMIN_PAGE_KEY = "sio_style_admin_page_v1";
+      const ADMIN_PIN = "62330301019";
+      const INACTIVE_DAYS = 21;
+
+      let memoryClients = [];
+      let memoryRequests = [];
+      let currentClientObj = null;
+
+      const mainHeader = document.getElementById("mainHeader");
+      const registerSection = document.getElementById("registerSection");
+      const clientCardSection = document.getElementById("clientCardSection");
+      const pinSection = document.getElementById("pinSection");
+      const adminSection = document.getElementById("adminSection");
+      const toastEl = document.getElementById("toast");
+
+      let logoTapCount = 0;
+      let logoTapTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.remove("hidden");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          toastEl.classList.add("hidden");
+        }, 2600);
+      }
+
+      function loadClients() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              memoryClients = parsed;
+              return parsed;
+            }
+          }
+        } catch (err) {}
+        return memoryClients.slice();
+      }
+
+      function saveClients(list) {
+        memoryClients = list.slice();
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {}
+      }
+
+      function loadRequests() {
+        try {
+          const raw = window.localStorage.getItem(REQUESTS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              memoryRequests = parsed;
+              return parsed;
+            }
+          }
+        } catch (err) {}
+        return memoryRequests.slice();
+      }
+
+      function saveRequests(list) {
+        memoryRequests = list.slice();
+        try {
+          window.localStorage.setItem(REQUESTS_KEY, JSON.stringify(list));
+        } catch (err) {}
+      }
+
+      function formatDateAr(isoStr) {
+        if (!isoStr) return "—";
+        const d = new Date(isoStr);
+        if (Number.isNaN(d.getTime())) return "—";
+        return d.toLocaleDateString("ar-TN", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric"
+        });
+      }
+
+      function formatTimeAr(isoStr) {
+        if (!isoStr) return "";
+        const d = new Date(isoStr);
+        if (Number.isNaN(d.getTime())) return "";
+        return d.toLocaleTimeString("ar-TN", {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+
+      function getClientIdFromUrl() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          return params.get("client");
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function isAdminPageActive() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get("admin") === "1") return true;
+        } catch (err) {}
+        try {
+          return window.sessionStorage.getItem(ADMIN_PAGE_KEY) === "1";
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function setAdminPageState(enabled) {
+        try {
+          if (enabled) {
+            window.sessionStorage.setItem(ADMIN_PAGE_KEY, "1");
+          } else {
+            window.sessionStorage.removeItem(ADMIN_PAGE_KEY);
+          }
+        } catch (err) {}
+        try {
+          if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+            const url = new URL(window.location.href);
+            if (enabled) {
+              url.searchParams.set("admin", "1");
+            } else {
+              url.searchParams.delete("admin");
+            }
+            window.history.replaceState({}, "", url.toString());
+          }
+        } catch (err) {}
+      }
+
+      function buildClientUrl(clientId) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.delete("admin");
+          url.searchParams.set("client", clientId);
+          return url.toString();
+        } catch (err) {
+          return "?client=" + encodeURIComponent(clientId);
+        }
+      }
+
+      function normalizePhone(phone) {
+        return (phone || "").replace(/[^\d]/g, "");
+      }
+
+      function toWhatsAppPhone(phone) {
+        const clean = normalizePhone(phone);
+        if (!clean) return "";
+        if (clean.startsWith("216")) return clean;
+        return "216" + clean;
+      }
+
+      function openStandaloneAdminPage() {
+        document.title = "SIO & STYLE — صفحة الحجام";
+        if (mainHeader) mainHeader.classList.add("hidden");
+        if (registerSection) registerSection.classList.add("hidden");
+        if (clientCardSection) clientCardSection.classList.add("hidden");
+        if (pinSection) pinSection.classList.add("hidden");
+        if (adminSection) adminSection.classList.remove("hidden");
+        setAdminPageState(true);
+        renderAdminLists();
+      }
+
+      function closeStandaloneAdminPage() {
+        document.title = "SIO & STYLE — بطاقة الحريف";
+        if (adminSection) adminSection.classList.add("hidden");
+        if (mainHeader) mainHeader.classList.remove("hidden");
+        setAdminPageState(false);
+        renderClientView(getClientIdFromUrl());
+      }
+
+      function addClient(name, phone, countToday) {
+        const cleanName = (name || "").trim();
+        const cleanPhone = normalizePhone(phone);
+        if (!cleanName || !cleanPhone) {
+          showToast("دخّل الاسم ورقم التليفون!");
+          return null;
+        }
+
+        const clients = loadClients();
+        const nowIso = new Date().toISOString();
+        const initialStamps = countToday ? 1 : 0;
+
+        const newClient = {
+          id: "c_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5),
+          name: cleanName,
+          phone: cleanPhone,
+          stamps: initialStamps,
+          totalVisits: initialStamps,
+          freeGiven: 0,
+          lastVisit: countToday ? nowIso : null,
+          visitsHistory: countToday ? [nowIso] : [],
+          createdAt: nowIso
+        };
+
+        clients.unshift(newClient);
+        saveClients(clients);
+        return newClient;
+      }
+
+      function renderQr(text) {
+        const canvas = document.getElementById("qrCanvas");
+        const img = document.getElementById("qrImgFallback");
+        if (!canvas) return;
+
+        if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
+          canvas.style.display = "block";
+          if (img) img.style.display = "none";
+          window.QRCode.toCanvas(canvas, text, {
+            width: 160,
+            margin: 1,
+            color: {
+              dark: "#09090b",
+              light: "#ffffff"
+            }
+          }, function (err) {
+            if (err) {
+              canvas.style.display = "none";
+              if (img) {
+                img.style.display = "block";
+                img.src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(text);
+              }
+            }
+          });
+        } else {
+          canvas.style.display = "none";
+          if (img) {
+            img.style.display = "block";
+            img.src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(text);
+          }
+        }
+      }
+
+      function renderClientObject(client) {
+        if (!client) {
+          currentClientObj = null;
+          registerSection.classList.remove("hidden");
+          clientCardSection.classList.add("hidden");
+          return;
+        }
+
+        currentClientObj = client;
+        registerSection.classList.add("hidden");
+        clientCardSection.classList.remove("hidden");
+
+        document.getElementById("clientNameDisplay").textContent = client.name;
+        document.getElementById("clientPhoneDisplay").textContent = "📞 " + client.phone;
+        document.getElementById("lastVisitText").textContent = "آخر زيارة: " + formatDateAr(client.lastVisit);
+        document.getElementById("progressText").textContent = "التقدم: " + client.stamps + " / 7";
+
+        const freeBanner = document.getElementById("freeCutBanner");
+        const isFreeReady = client.stamps >= 7;
+        freeBanner.classList.toggle("hidden", !isFreeReady);
+
+        const grid = document.getElementById("stampsGrid");
+        grid.innerHTML = "";
+
+        for (let i = 1; i <= 7; i++) {
+          const div = document.createElement("div");
+          div.className = "stamp" + (i <= client.stamps ? " done" : "");
+          div.innerHTML = "<span>" + (i <= client.stamps ? "✂️" : "○") + "</span><span>حجامة " + i + "</span>";
+          grid.appendChild(div);
+        }
+
+        const freeDiv = document.createElement("div");
+        freeDiv.className = "stamp " + (isFreeReady ? "free-ready" : "free-slot");
+        freeDiv.innerHTML = "<span>👑</span><span>8 بلاش</span>";
+        grid.appendChild(freeDiv);
+
+        renderQr(buildClientUrl(client.id));
+      }
+
+      function renderClientView(clientId) {
+        const clients = loadClients();
+        const client = clientId ? clients.find(function (c) { return c.id === clientId; }) : null;
+        renderClientObject(client || null);
+      }
+
+      window.handleRegisterClick = function () {
+        const nameVal = document.getElementById("regName").value;
+        const phoneVal = document.getElementById("regPhone").value;
+        const countToday = document.getElementById("regCountToday").checked;
+
+        const created = addClient(nameVal, phoneVal, countToday);
+        if (!created) return;
+
+        try {
+          if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+            const nextUrl = buildClientUrl(created.id);
+            window.history.replaceState({}, "", nextUrl);
+          }
+        } catch (err) {}
+
+        showToast("مرحبا بيك! تم إنشاء بطاقتك ✅");
+        renderClientObject(created);
+      };
+
+      document.getElementById("requestStampBtn").addEventListener("click", function () {
+        if (!currentClientObj) return;
+        const c = currentClientObj;
+        const requests = loadRequests();
+
+        const alreadyPending = requests.some(function (r) {
+          return r.clientId === c.id && r.status === "pending";
+        });
+
+        if (alreadyPending) {
+          document.getElementById("requestStatusText").textContent =
+            "طلبك (+1) راهو موجود في صفحة الحجام ويستنى في التأكيد.";
+          showToast("طلبك راهو مسجّل في صفحة الحجام ✅");
+          return;
+        }
+
+        const nowIso = new Date().toISOString();
+        const reqObj = {
+          id: "req_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5),
+          clientId: c.id,
+          clientName: c.name,
+          clientPhone: c.phone,
+          currentStamps: c.stamps,
+          status: "pending",
+          createdAt: nowIso
+        };
+
+        requests.unshift(reqObj);
+        saveRequests(requests);
+
+        document.getElementById("requestStatusText").textContent =
+          "تم إرسال طلب النقطة (+1) لصفحة الحجام! كي يدخل الحجام يقبلهولك.";
+        showToast("وصل طلب النقطة (+1) لصفحة الحجام ✅");
+        updateRequestBadge();
+      });
+
+      function updateRequestBadge() {
+        const pendingCount = loadRequests().filter(function (r) {
+          return r.status === "pending";
+        }).length;
+        const badgeEl = document.getElementById("reqCountBadge");
+        if (badgeEl) {
+          badgeEl.textContent = "(" + pendingCount + ")";
+        }
+      }
+
+      function addStampToClient(clientId) {
+        const clients = loadClients();
+        const idx = clients.findIndex(function (c) { return c.id === clientId; });
+        if (idx === -1) return null;
+
+        const nowIso = new Date().toISOString();
+        const c = clients[idx];
+        if (c.stamps < 7) {
+          c.stamps += 1;
+        }
+        c.totalVisits = (c.totalVisits || 0) + 1;
+        c.lastVisit = nowIso;
+        c.visitsHistory = (c.visitsHistory || []).concat([nowIso]);
+
+        saveClients(clients);
+        if (currentClientObj && currentClientObj.id === clientId) {
+          renderClientObject(c);
+        }
+        return c;
+      }
+
+      function acceptStampRequest(reqId) {
+        const requests = loadRequests();
+        const reqIdx = requests.findIndex(function (r) { return r.id === reqId; });
+        if (reqIdx === -1) return;
+
+        const reqItem = requests[reqIdx];
+        const updatedClient = addStampToClient(reqItem.clientId);
+
+        requests.splice(reqIdx, 1);
+        saveRequests(requests);
+
+        if (updatedClient) {
+          showToast("تم قبول الطلب وإضافة (+1) لـ " + updatedClient.name + " (" + updatedClient.stamps + "/7) ✅");
+        } else {
+          showToast("تم قبول الطلب ✅");
+        }
+
+        renderAdminLists();
+      }
+
+      function rejectStampRequest(reqId) {
+        const requests = loadRequests().filter(function (r) { return r.id !== reqId; });
+        saveRequests(requests);
+        showToast("تم رفض الطلب");
+        renderAdminLists();
+      }
+
+      function redeemFreeCut(clientId) {
+        const clients = loadClients();
+        const idx = clients.findIndex(function (c) { return c.id === clientId; });
+        if (idx === -1) return;
+
+        const nowIso = new Date().toISOString();
+        const c = clients[idx];
+        c.stamps = 0;
+        c.freeGiven = (c.freeGiven || 0) + 1;
+        c.lastVisit = nowIso;
+        c.visitsHistory = (c.visitsHistory || []).concat([nowIso]);
+
+        saveClients(clients);
+        showToast("تم احتساب الحجامة الثامنة المجانية لـ " + c.name + " 🎉");
+        renderAdminLists();
+        if (currentClientObj && currentClientObj.id === clientId) {
+          renderClientObject(c);
+        }
+      }
+
+      function deleteClient(clientId) {
+        const clients = loadClients().filter(function (c) { return c.id !== clientId; });
+        saveClients(clients);
+        showToast("تم حذف الحريف");
+        renderAdminLists();
+      }
+
+      function renderAdminLists() {
+        updateRequestBadge();
+
+        const reqListEl = document.getElementById("requestsList");
+        reqListEl.innerHTML = "";
+        const pendingRequests = loadRequests().filter(function (r) {
+          return r.status === "pending";
+        });
+
+        if (!pendingRequests.length) {
+          reqListEl.innerHTML = '<div class="client-item"><p class="muted">ما فما حتى طلب نقطة (+1) في الانتظار حالياً.</p></div>';
+        } else {
+          pendingRequests.forEach(function (r) {
+            const box = document.createElement("div");
+            box.className = "client-item";
+
+            const top = document.createElement("div");
+            top.className = "client-top";
+            const strong = document.createElement("strong");
+            strong.textContent = r.clientName;
+            const badge = document.createElement("span");
+            badge.className = "badge";
+            badge.textContent = "طلب +1 (" + r.currentStamps + "/7)";
+            top.appendChild(strong);
+            top.appendChild(badge);
+
+            const meta = document.createElement("div");
+            meta.className = "muted";
+            meta.style.marginBottom = "8px";
+            meta.textContent = "📞 " + r.clientPhone + " • الوقت: " + formatTimeAr(r.createdAt);
+
+            const btns = document.createElement("div");
+            btns.className = "btn-row-2";
+
+            const acceptBtn = document.createElement("button");
+            acceptBtn.type = "button";
+            acceptBtn.className = "btn-ok";
+            acceptBtn.textContent = "نقبل (+1)";
+            acceptBtn.addEventListener("click", function () { acceptStampRequest(r.id); });
+
+            const rejectBtn = document.createElement("button");
+            rejectBtn.type = "button";
+            rejectBtn.className = "btn-danger";
+            rejectBtn.textContent = "رفض";
+            rejectBtn.addEventListener("click", function () { rejectStampRequest(r.id); });
+
+            btns.appendChild(acceptBtn);
+            btns.appendChild(rejectBtn);
+
+            box.appendChild(top);
+            box.appendChild(meta);
+            box.appendChild(btns);
+            reqListEl.appendChild(box);
+          });
+        }
+
+        const clients = loadClients();
+        const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+        const filtered = clients.filter(function (c) {
+          return c.name.toLowerCase().includes(q) || c.phone.includes(q);
+        });
+
+        const listEl = document.getElementById("clientsList");
+        listEl.innerHTML = "";
+
+        if (!filtered.length) {
+          listEl.innerHTML = '<div class="client-item"><p class="muted">ما فما حتى حريف مسجّل توّة. انزل على زر إضافة حريف تجريبي ولا زيد حريف من تبويب جديد.</p></div>';
+        } else {
+          filtered.forEach(function (c) {
+            const item = document.createElement("div");
+            item.className = "client-item";
+            const readyFree = c.stamps >= 7;
+
+            const top = document.createElement("div");
+            top.className = "client-top";
+            const strong = document.createElement("strong");
+            strong.textContent = c.name;
+            const badge = document.createElement("span");
+            badge.className = "badge";
+            badge.textContent = c.stamps + " / 7";
+            top.appendChild(strong);
+            top.appendChild(badge);
+
+            const meta = document.createElement("div");
+            meta.className = "muted";
+            meta.style.marginBottom = "8px";
+            meta.textContent = "📞 " + c.phone + " • آخر زيارة: " + formatDateAr(c.lastVisit);
+
+            const btns = document.createElement("div");
+            btns.className = "btn-row-3";
+
+            const stampBtn = document.createElement("button");
+            stampBtn.type = "button";
+            stampBtn.className = "btn-gold";
+            stampBtn.textContent = "+1 ختمة";
+            stampBtn.addEventListener("click", function () {
+              const updated = addStampToClient(c.id);
+              if (updated) {
+                showToast("تمت إضافة ختمة (+1) لـ " + updated.name + " (" + updated.stamps + "/7)");
+              }
+              renderAdminLists();
+            });
+
+            const freeBtn = document.createElement("button");
+            freeBtn.type = "button";
+            if (readyFree) freeBtn.className = "btn-ok";
+            freeBtn.textContent = "8 مجانية";
+            freeBtn.addEventListener("click", function () { redeemFreeCut(c.id); });
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn-danger";
+            delBtn.textContent = "حذف";
+            delBtn.addEventListener("click", function () { deleteClient(c.id); });
+
+            btns.appendChild(stampBtn);
+            btns.appendChild(freeBtn);
+            btns.appendChild(delBtn);
+
+            item.appendChild(top);
+            item.appendChild(meta);
+            item.appendChild(btns);
+            listEl.appendChild(item);
+          });
+        }
+
+        const remEl = document.getElementById("remindersList");
+        remEl.innerHTML = "";
+        const now = Date.now();
+        const twentyOneDaysMs = INACTIVE_DAYS * 24 * 60 * 60 * 1000;
+        const overdue = clients.filter(function (c) {
+          if (!c.lastVisit) return false;
+          return now - new Date(c.lastVisit).getTime() >= twentyOneDaysMs;
+        });
+
+        if (!overdue.length) {
+          remEl.innerHTML = '<div class="client-item"><p class="muted">حتى حريف ما فات عليه 21 يوم.</p></div>';
+        } else {
+          overdue.forEach(function (c) {
+            const days = Math.floor((now - new Date(c.lastVisit).getTime()) / (24 * 60 * 60 * 1000));
+            const waPhone = toWhatsAppPhone(c.phone);
+            const waMsg =
+              "أهلاً " + c.name + "، توحشناك في SIO & STYLE! فات " + days + " يوم على آخر زيارة متاعك (" + c.stamps + "/7). مرحبا بيك في أي وقت ✂️👑";
+            const waLink = "https://wa.me/" + waPhone + "?text=" + encodeURIComponent(waMsg);
+
+            const div = document.createElement("div");
+            div.className = "client-item";
+            div.innerHTML =
+              '<div class="client-top">' +
+                '<strong>' + c.name + '</strong>' +
+                '<span class="badge">' + days + ' يوم</span>' +
+              '</div>' +
+              '<div class="muted" style="margin-bottom: 8px;">📞 ' + c.phone + ' • التقدم: ' + c.stamps + '/7</div>' +
+              '<a class="btn btn-gold" style="width:100%" target="_blank" rel="noopener" href="' + waLink + '">تذكير عبر واتساب</a>';
+            remEl.appendChild(div);
+          });
+        }
+
+        const nowDate = new Date();
+        const curMonth = nowDate.getMonth();
+        const curYear = nowDate.getFullYear();
+
+        let monthVisits = 0;
+        let allVisits = 0;
+        let freeGiven = 0;
+
+        clients.forEach(function (c) {
+          allVisits += c.totalVisits || 0;
+          freeGiven += c.freeGiven || 0;
+          (c.visitsHistory || []).forEach(function (dt) {
+            const d = new Date(dt);
+            if (d.getMonth() === curMonth && d.getFullYear() === curYear) {
+              monthVisits += 1;
+            }
+          });
+        });
+
+        document.getElementById("statTotalClients").textContent = clients.length;
+        document.getElementById("statMonthVisits").textContent = monthVisits;
+        document.getElementById("statAllVisits").textContent = allVisits;
+        document.getElementById("statFreeGiven").textContent = freeGiven;
+      }
+
+      document.getElementById("seedSampleBtn").addEventListener("click", function () {
+        const sample = addClient("عزيز عميش", "50810090", true);
+        if (sample) {
+          showToast("تمت إضافة حريف تجريبي ✅");
+          renderAdminLists();
+        }
+      });
+
+      document.getElementById("logoBtn").addEventListener("click", function () {
+        logoTapCount += 1;
+        clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(function () { logoTapCount = 0; }, 1400);
+
+        if (logoTapCount >= 5) {
+          logoTapCount = 0;
+          pinSection.classList.remove("hidden");
+          document.getElementById("pinInput").focus();
+        }
+      });
+
+      document.getElementById("cancelPinBtn").addEventListener("click", function () {
+        pinSection.classList.add("hidden");
+        document.getElementById("pinInput").value = "";
+      });
+
+      document.getElementById("submitPinBtn").addEventListener("click", function () {
+        const pin = document.getElementById("pinInput").value.trim();
+        if (pin === ADMIN_PIN) {
+          document.getElementById("pinInput").value = "";
+          openStandaloneAdminPage();
+          showToast("أهلاً بيك في صفحة الحجام ✂️");
+        } else {
+          showToast("الرمز السري غالط!");
+        }
+      });
+
+      document.getElementById("lockAdminBtn").addEventListener("click", function () {
+        closeStandaloneAdminPage();
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          const tab = btn.dataset.tab;
+          ["requests", "clients", "new", "reminders", "stats"].forEach(function (t) {
+            document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+          });
+          renderAdminLists();
+        });
+      });
+
+      document.getElementById("createClientBtn").addEventListener("click", function () {
+        const nameVal = document.getElementById("newName").value;
+        const phoneVal = document.getElementById("newPhone").value;
+        const countToday = document.getElementById("countTodayCut").checked;
+
+        const created = addClient(nameVal, phoneVal, countToday);
+        if (!created) return;
+
+        document.getElementById("newName").value = "";
+        document.getElementById("newPhone").value = "";
+        showToast("تمت إضافة الحريف ✅");
+        renderAdminLists();
+        document.querySelector('.tab-btn[data-tab="clients"]').click();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", renderAdminLists);
+
+      updateRequestBadge();
+      if (isAdminPageActive()) {
+        openStandaloneAdminPage();
+      } else {
+        renderClientView(getClientIdFromUrl());
+      }
+    })();
+  </script>
+</body>
+</html>
